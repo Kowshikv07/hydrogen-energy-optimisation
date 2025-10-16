@@ -1,0 +1,297 @@
+{
+    "metadata": {
+        "config_name": "Hydrogen Microgrid System Configuration - Multi-Technology",
+        "version": "3.0",
+        "date_created": "2024-10-10",
+        "location": "Karnataka, India (11.07\u00b0N, 76.94\u00b0E)",
+        "optimization_algorithm": "NSGA-2",
+        "time_horizon_hours": 24,
+        "technology_approach": "Multi-technology optimization",
+        "electrolyzer_options": "3 types (AEL, PEMEC, Other_EL)",
+        "fuel_cell_options": "3 types (PEMFC, SOFC, Other_FC)",
+        "battery_options": "2 types (Li-ion, Flow Battery)",
+        "total_combinations": "3 \u00d7 3 \u00d7 2 = 18 possible technology combinations",
+        "note": "NSGA-II will select optimal technology combination during optimization"
+    },
+    "constants": {
+        "lhv_kwh_per_kg": 33.33,
+        "hhv_kwh_per_kg": 39.39,
+        "density_kg_per_m3": 0.088757
+    },
+    "solar_pv": {
+        "type": "Solar PV",
+        "capacity_kw": 10.8,
+        "efficiency": 0.18,
+        "capex_eur_per_kw": 800,
+        "opex_percent": 0.01,
+        "lifetime_years": 25,
+        "degradation_per_year": 0.005
+    },
+    "wind_turbine": {
+        "type": "Wind Turbine",
+        "capacity_kw": 0.0,
+        "capex_eur_per_kw": 1200,
+        "opex_percent": 0.03,
+        "lifetime_years": 20
+    },
+    "electrolyzer_options": {
+        "PEMEC": {
+            "type": "PEMEC",
+            "full_name": "PEM Electrolyzer",
+            "efficiency": 0.6179278630475096,
+            "capex_eur_per_kw": 1476.0,
+            "opex_percent": 0.03334145065669062,
+            "lifetime_years": 20,
+            "min_load": 0.1,
+            "max_load": 1.0,
+            "response_time_seconds": 1,
+            "maturity": "Commercial",
+            "advantages": "High efficiency, fast response, variable load capability",
+            "disadvantages": "Higher cost, requires pure water",
+            "data_points": 37
+        },
+        "AEL": {
+            "type": "AEL",
+            "full_name": "Alkaline Electrolyzer",
+            "efficiency": 0.6322158031013335,
+            "capex_eur_per_kw": 1038.0,
+            "opex_percent": 0.03239502136729804,
+            "lifetime_years": 20,
+            "min_load": 0.1,
+            "max_load": 1.0,
+            "response_time_seconds": 10,
+            "maturity": "Mature",
+            "advantages": "Lower cost, proven technology, long lifetime",
+            "disadvantages": "Slower response, limited partial load",
+            "data_points": 27
+        },
+        "Other_EL": {
+            "type": "Other_EL",
+            "full_name": "Other Electrolyzer Types (SOEC, etc.)",
+            "efficiency": 0.710295005420163,
+            "capex_eur_per_kw": 1877.0,
+            "opex_percent": 0.04666666666666666,
+            "lifetime_years": 20,
+            "min_load": 0.1,
+            "max_load": 1.0,
+            "response_time_seconds": 300,
+            "maturity": "Emerging",
+            "advantages": "Very high efficiency potential, co-electrolysis",
+            "disadvantages": "High temperature, less mature, higher cost",
+            "data_points": 21
+        }
+    },
+    "fuel_cell_options": {
+        "PEMFC": {
+            "type": "PEMFC",
+            "full_name": "PEM Fuel Cell",
+            "efficiency": 0.3612367521367521,
+            "capex_eur_per_kw": 3173.8761,
+            "lifetime_years": 15,
+            "min_load": 0.1,
+            "max_load": 1.0,
+            "response_time_seconds": 5,
+            "maturity": "Commercial",
+            "advantages": "Fast startup, variable load, low temperature",
+            "disadvantages": "Moderate efficiency, sensitive to impurities",
+            "data_points": 90
+        },
+        "SOFC": {
+            "type": "SOFC",
+            "full_name": "Solid Oxide Fuel Cell",
+            "efficiency": 0.40893970893970905,
+            "capex_eur_per_kw": 2581.0113,
+            "lifetime_years": 15,
+            "min_load": 0.1,
+            "max_load": 1.0,
+            "response_time_seconds": 300,
+            "maturity": "Emerging",
+            "advantages": "Very high efficiency (60-65%), CHP capability",
+            "disadvantages": "High temperature, slow startup, limited cycling",
+            "data_points": 37
+        },
+        "Other_FC": {
+            "type": "Other_FC",
+            "full_name": "Other Fuel Cell Types (AFC, PAFC, MCFC)",
+            "efficiency": 0.41874038461538454,
+            "capex_eur_per_kw": 4662.0845,
+            "lifetime_years": 15,
+            "min_load": 0.1,
+            "max_load": 1.0,
+            "response_time_seconds": 60,
+            "maturity": "Niche",
+            "advantages": "Specific application benefits",
+            "disadvantages": "Limited availability, specific operating conditions",
+            "data_points": 16
+        }
+    },
+    "compressor": {
+        "nominal_power_kw": 2.5,
+        "capex_eur_per_kw": 3359.1035,
+        "opex_percent": 0.03562,
+        "input_pressure_bar": 30,
+        "output_pressure_bar": 350,
+        "compression_ratio": 11.666666666666666,
+        "specific_energy_kwh_per_kg": 2.0,
+        "efficiency": 0.85,
+        "lifetime_years": 15
+    },
+    "h2_storage": {
+        "capacity_kg": 50,
+        "pressure_bar": 350,
+        "capex_eur_per_kg": 617.0,
+        "opex_percent": 0.02,
+        "min_soc": 0.1,
+        "max_soc": 0.95,
+        "capacity_kwh": 1666.5
+    },
+    "battery_options": {
+        "LI_BATTERY": {
+            "type": "LI_BATTERY",
+            "full_name": "Lithium-ion Battery (Li-BESS)",
+            "capex_eur_per_kwh": 473.0,
+            "opex_percent": 0.01,
+            "round_trip_efficiency": 0.8744,
+            "min_soc": 0.2,
+            "max_soc": 0.95,
+            "lifetime_years": 10,
+            "cycle_life": 5000,
+            "advantages": "High efficiency, fast response, compact, mature technology",
+            "disadvantages": "Limited lifetime, degradation, safety concerns, expensive replacement",
+            "maturity": "Commercial (dominant)",
+            "data_points": 25
+        },
+        "FLOW_BATTERY": {
+            "type": "FLOW_BATTERY",
+            "full_name": "Vanadium Redox Flow Battery (VRB)",
+            "capex_eur_per_kwh": 400,
+            "opex_percent": 0.02,
+            "round_trip_efficiency": 0.75,
+            "min_soc": 0.1,
+            "max_soc": 0.95,
+            "lifetime_years": 20,
+            "cycle_life": 20000,
+            "advantages": "Very long lifetime, no degradation, deep discharge safe, scalable",
+            "disadvantages": "Lower efficiency, larger footprint, higher OPEX",
+            "maturity": "Commercial (niche applications)",
+            "data_points": 0
+        }
+    },
+    "grid": {
+        "max_import_kw": 20.0,
+        "max_export_kw": 20.0,
+        "import_price_eur_per_kwh": 0.25,
+        "export_price_eur_per_kwh": 0.1,
+        "co2_emission_kg_per_kwh": 0.5,
+        "connection_fee_eur_per_month": 10.0
+    },
+    "technology_comparison": {
+        "electrolyzer_analysis": {
+            "PEMEC": {
+                "type": "PEMEC",
+                "full_name": "PEM Electrolyzer",
+                "efficiency": 0.6179278630475096,
+                "capex_eur_per_kw": 1476.0,
+                "opex_percent": 0.03334145065669062,
+                "data_points": 37,
+                "maturity": "Commercial",
+                "advantages": "High efficiency, fast response, variable load capability",
+                "disadvantages": "Higher cost, requires pure water"
+            },
+            "AEL": {
+                "type": "AEL",
+                "full_name": "Alkaline Electrolyzer",
+                "efficiency": 0.6322158031013335,
+                "capex_eur_per_kw": 1038.0,
+                "opex_percent": 0.03239502136729804,
+                "data_points": 27,
+                "maturity": "Mature",
+                "advantages": "Lower cost, proven technology, long lifetime",
+                "disadvantages": "Slower response, limited partial load"
+            },
+            "Other_EL": {
+                "type": "Other_EL",
+                "full_name": "Other Electrolyzer Types (SOEC, etc.)",
+                "efficiency": 0.710295005420163,
+                "capex_eur_per_kw": 1877.0,
+                "opex_percent": 0.04666666666666666,
+                "data_points": 21,
+                "maturity": "Emerging",
+                "advantages": "Very high efficiency potential, co-electrolysis",
+                "disadvantages": "High temperature, less mature, higher cost"
+            }
+        },
+        "fuel_cell_analysis": {
+            "PEMFC": {
+                "type": "PEMFC",
+                "full_name": "PEM Fuel Cell",
+                "efficiency": 0.3612367521367521,
+                "capex_eur_per_kw": 3173.8761,
+                "data_points": 90,
+                "maturity": "Commercial",
+                "advantages": "Fast startup, variable load, low temperature",
+                "disadvantages": "Moderate efficiency, sensitive to impurities"
+            },
+            "SOFC": {
+                "type": "SOFC",
+                "full_name": "Solid Oxide Fuel Cell",
+                "efficiency": 0.40893970893970905,
+                "capex_eur_per_kw": 2581.0113,
+                "data_points": 37,
+                "maturity": "Emerging",
+                "advantages": "Very high efficiency (60-65%), CHP capability",
+                "disadvantages": "High temperature, slow startup, limited cycling"
+            },
+            "Other_FC": {
+                "type": "Other_FC",
+                "full_name": "Other Fuel Cell Types (AFC, PAFC, MCFC)",
+                "efficiency": 0.41874038461538454,
+                "capex_eur_per_kw": 4662.0845,
+                "data_points": 16,
+                "maturity": "Niche",
+                "advantages": "Specific application benefits",
+                "disadvantages": "Limited availability, specific operating conditions"
+            }
+        },
+        "battery_analysis": {
+            "LI_BATTERY": {
+                "efficiency": 0.8744,
+                "capex_eur_per_kwh": 473.0,
+                "cycle_life": 5000
+            },
+            "FLOW_BATTERY": {
+                "efficiency": 0.75,
+                "capex_eur_per_kwh": 400,
+                "cycle_life": 20000
+            }
+        }
+    },
+    "decision_variables": {
+        "count": 7,
+        "description": [
+            "Battery capacity (kWh): [50, 2000]",
+            "Electrolyzer power (kW): [5, 200]",
+            "Fuel cell power (kW): [2, 100]",
+            "H2 tank capacity (kg): [10, 500]",
+            "Electrolyzer type: {0=AEL, 1=PEMEC, 2=Other_EL}",
+            "Fuel cell type: {0=PEMFC, 1=SOFC, 2=Other_FC}",
+            "Battery type: {0=Li-ion, 1=Flow_Battery}"
+        ]
+    },
+    "objectives": {
+        "minimize_cost": true,
+        "minimize_co2": true,
+        "minimize_grid_dependence": true,
+        "cost_weight": 1.0,
+        "co2_weight": 1.0,
+        "grid_dependence_weight": 1.0
+    },
+    "simulation": {
+        "time_step_hours": 1.0,
+        "forecast_horizon_hours": 24,
+        "population_size": 150,
+        "generations": 75,
+        "crossover_prob": 0.9,
+        "mutation_prob": 0.143
+    }
+}
